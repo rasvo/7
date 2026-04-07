@@ -1,0 +1,31 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ brand.name }} - Models{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <a href="{% url 'home' %}" class="btn btn-secondary mb-3">← Back to home</a>
+
+    <h1>{{ brand.name }}</h1>
+    <p><strong>Country:</strong> {{ brand.country|default:"Not specified" }}</p>
+    <p>{{ brand.description|default:"" }}</p>
+
+    <h2 class="mt-4">Cars of {{ brand.name }}</h2>
+    <div class="row">
+        {% for car in cars %}
+        <div class="col-md-4 mb-4">
+            <a href="{% url 'car_detail' car.id %}" class="text-decoration-none text-dark">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5>{{ car.name }}</h5>
+                        <p>Price: ${{ car.price }}<br>Year: {{ car.year }}<br>Color: {{ car.color }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <p>No cars available for this brand.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

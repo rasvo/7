@@ -1,0 +1,54 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Home - Premium Cars{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h1 class="mb-4">Drive your dream car today.</h1>
+
+    <h2>Brands</h2>
+    <div class="row mb-5">
+        {% for brand in brands %}
+        <div class="col-md-3 col-sm-6 mb-3">
+            <a href="{% url 'brand_detail' brand.id %}" class="text-decoration-none">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h5>{{ brand.name }}</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <p>No brands yet. <a href="/admin/">Add from admin panel</a></p>
+        {% endfor %}
+    </div>
+
+    <h2>Cars</h2>
+    <div class="row">
+        {% for car in cars %}
+        <div class="col-md-4 mb-4">
+            <a href="{% url 'car_detail' car.id %}" class="text-decoration-none text-dark">
+                <div class="card h-100">
+                    {% if car.image %}
+                        <img src="{{ car.image.url }}" class="card-img-top" alt="{{ car.name }}">
+                    {% else %}
+                        <img src="{% static 'images/rasm.JPG' %}" class="card-img-top" alt="Rasm yo'q">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5>{{ car.brand.name }} {{ car.name }}</h5>
+                        <p class="card-text">
+                            Color: {{ car.color }}<br>
+                            Price: ${{ car.price }}<br>
+                            Year: {{ car.year }}
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <p>No cars yet. <a href="/admin/">admin panel</a></p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
